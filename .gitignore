@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.gradle/
+android/build/
+android/.gradle/
+android/app/build/
+*.local
+.env
+*.lnk
+.claude/

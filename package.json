@@ -1,0 +1,32 @@
+{
+  "name": "madeena-algab",
+  "version": "1.0.0",
+  "description": "مدينة الألعاب — بلياردو، لودو، بلوت، جاكارو، شطرنج",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "ios": "npm run build && npx cap sync && npx cap open ios",
+    "android": "npm run build && npx cap sync && npx cap open android",
+    "sync": "npm run build && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/haptics": "^6.0.0",
+    "@capacitor/ios": "^6.1.0",
+    "@capacitor/keyboard": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0",
+    "@revenuecat/purchases-capacitor": "^9.0.0",
+    "firebase": "^12.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}

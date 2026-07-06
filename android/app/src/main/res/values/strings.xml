@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">مدينة الألعاب</string>
+    <string name="title_activity_main">مدينة الألعاب</string>
+    <string name="package_name">com.sultan.madeenatalgab</string>
+    <string name="custom_url_scheme">com.sultan.madeenatalgab</string>
+</resources>
