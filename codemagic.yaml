@@ -1,52 +1,37 @@
 workflows:
   ios-release:
-    name: مدينة الألعاب — iOS Release
-    max_build_duration: 60
+    name: مملكة العب iOS Release
+    max_build_duration: 120
     instance_type: mac_mini_m2
-
+    integrations:
+      app_store_connect: Codemagic
     environment:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.sultan.madeenatalgab
-      vars:
-        BUNDLE_ID: com.sultan.madeenatalgab
-        XCODE_PROJECT: ios/App/App.xcodeproj
-        XCODE_SCHEME: App
-      node: 20.x
+      node: 20
       xcode: latest
       cocoapods: default
-
     scripts:
       - name: Install dependencies
         script: npm ci
-
       - name: Build web app
         script: npm run build
-
-      - name: Capacitor sync iOS
+      - name: Add iOS
+        script: npx cap add ios || true
+      - name: Capacitor sync
         script: npx cap sync ios
-
-      - name: Set bundle version
+      - name: Install pods
+        script: cd ios/App && pod install
+      - name: Build IPA
         script: |
-          LATEST=$(app-store-connect get-latest-build-number "$BUNDLE_ID" 2>/dev/null || echo "0")
-          BUILD=$((LATEST + 1))
-          agvtool new-version -all "$BUILD"
-          agvtool new-marketing-version "1.0"
-
-      - name: Build & archive iOS
-        script: |
+          xcode-project use-profiles
           xcode-project build-ipa \
-            --project "$XCODE_PROJECT" \
-            --scheme "$XCODE_SCHEME"
-
+            --workspace ios/App/App.xcworkspace \
+            --scheme App
     artifacts:
       - build/ios/ipa/*.ipa
-      - /tmp/xcodebuild_logs/*.log
-
     publishing:
       app_store_connect:
-        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
-        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
-        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        auth: integration
         submit_to_testflight: true
-        submit_to_app_store: false
